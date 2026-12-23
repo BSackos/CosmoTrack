@@ -1,0 +1,28 @@
+CREATE DATABASE DB_CosmoTrack;
+USE DB_CosmoTrack;
+
+CREATE TABLE users (
+user_id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) NOT NULL UNIQUE,
+user_email VARCHAR(100) NOT NULL UNIQUE,
+password_hash VARCHAR(255) NOT NULL,
+user_creation_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE user_saved_locations (
+location_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT NOT NULL,
+location_name VARCHAR(100) NOT NULL,
+latitude DECIMAL(10, 6) NOT NULL,
+longitude DECIMAL(9, 6) NOT NULL,
+FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_favorites (
+favorite_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT NOT NULL,
+object_id VARCHAR(50) NOT NULL,
+object_name VARCHAR(100) NOT NULL,
+object_class VARCHAR(50) NOT NULL,
+FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
